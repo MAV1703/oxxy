@@ -1,34 +1,9 @@
 <x-app-layout>
 	<x-slot:title> {{ $title }} </x-slot>
 
-	<style>
-		/* Принудительная сетка на случай, если Tailwind не собрался */
-		@media (min-width: 1024px) {
-			.order-layout-container {
-				display: flex !important;
-				flex-direction: row !important;
-				gap: 2rem;
-				align-items: stretch;
-			}
-			.order-form-col, .order-info-col {
-				width: 50% !important;
-			}
-		}
-		@media (max-width: 1023px) {
-			.order-layout-container {
-				display: flex !important;
-				flex-direction: column !important;
-				gap: 2rem;
-			}
-			.order-form-col, .order-info-col {
-				width: 100% !important;
-			}
-		}
-	</style>
-
-	<section class="w-full h-[40vh] lg:h-[60vh] bg-cover bg-center relative" style="background-image: url('{{ asset('images/neworder_hero.jpeg') }}')">
-		<a wire:navigate href="{{ route('allProducts') }}" class="bg-[#ff0080] rounded-full py-2 px-4 text-white font-semibold absolute bottom-6 left-6 lg:bottom-10 lg:left-20 flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,0,128,0.3)] hover:text-[#FFF9C4] transition-shadow duration-200">
-			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 lg:w-6 lg:h-6">
+	<section class="w-full h-[30vh] sm:h-[50vh] lg:h-[60vh] bg-[#fdeef1] bg-cover bg-center bg-no-repeat relative" style="background-image: url('{{ asset('images/neworder_hero.jpeg') }}')">
+		<a wire:navigate href="{{ route('allProducts') }}" class="bg-[#ff0080] rounded-full py-1.5 sm:py-2 px-3 sm:px-5 text-sm sm:text-base text-white font-semibold absolute bottom-4 left-4 sm:bottom-8 sm:left-10 lg:left-40 flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,0,128,0.3)] hover:text-[#FFF9C4] transition-shadow duration-200">
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
 				<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
 				<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
 			</svg>
@@ -36,16 +11,16 @@
 		</a>
 	</section>
 
-	<h1 class="font-daysOne italic text-[#0f2a55] font-[900] text-xl lg:text-2xl my-6 mx-6 lg:mx-20">Закажите индивидуальный макет для ваших сладких шедевров!</h1>
+	<h1 class="font-daysOne italic text-[#0f2a55] font-[900] text-xl sm:text-2xl my-6 mx-4 sm:mx-6 lg:mx-20">Закажите индивидуальный макет для ваших сладких шедевров!</h1>
 
-	<div class="mx-4 lg:mx-20 py-8 lg:py-10 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/form-bg.jpeg') }}');">
+	<div class="mx-4 sm:mx-6 lg:mx-20 py-8 lg:py-10 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/form-bg.jpeg') }}');">
 		
 		<!-- Сетка: форма слева, инфо справа -->
-		<div class="order-layout-container px-4 lg:px-10 flex flex-row">
+		<div class="grid grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
 			<!-- ЛЕВАЯ ЧАСТЬ: Форма -->
 				<livewire:newOrderForm>
 			<!-- ПРАВАЯ ЧАСТЬ: Информационный блок -->
-			<div class="order-info-col bg-white/60 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 px-6 py-8 lg:px-10 lg:py-8 flex flex-col">
+			<div class="bg-white/60 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 px-5 py-8 sm:px-8 lg:px-10 lg:py-10 flex flex-col">
 				<div class="flex flex-col items-center mb-6">
 					<div class="flex gap-2 items-center justify-center">
 						<h3 class="font-daysOne italic text-[#0f2a55] font-[900] text-2xl transform -rotate-3">Как оформить заказ</h3>

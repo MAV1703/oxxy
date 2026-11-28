@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'max' => [
+        'token' => env('MAX_BOT_TOKEN'),
+        'cert_path' => base_path('certificate/russiantrustedca.pem'),
+    ],
+
 ];

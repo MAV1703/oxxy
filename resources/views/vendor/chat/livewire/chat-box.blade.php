@@ -16,7 +16,12 @@
 <div
     class="chat-box flex flex-col h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden"
     x-data="{
+        isNarrow: false,
         init() {
+            this.isNarrow = window.innerWidth < 640;
+            window.addEventListener('resize', () => {
+                this.isNarrow = window.innerWidth < 640;
+            });
             this.$nextTick(() => this.scrollToBottom());
         },
         scrollToBottom() {
@@ -54,7 +59,7 @@
     {{-- ═══════════════════════════════════════════════
          HEADER
     ════════════════════════════════════════════════ --}}
-    <div class="flex items-center gap-3 px-4 py-3 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 flex-shrink-0">
+    <div class="flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 flex-shrink-0">
 
         {{-- Avatar --}}
         @php
@@ -94,7 +99,7 @@
          MESSAGES AREA
     ════════════════════════════════════════════════ --}}
     <div
-        class="flex-1 overflow-y-auto flex flex-col gap-1 px-4 py-4"
+        class="flex-1 overflow-y-auto flex flex-col gap-1 px-3 sm:px-4 py-3 sm:py-4"
         x-ref="messageList"
     >
 
@@ -144,7 +149,7 @@
                     </span>
                 @endif
 
-                <div class="flex {{ $isMine ? 'flex-row-reverse' : 'flex-row' }} items-end gap-2 max-w-[80%]">
+                <div class="flex {{ $isMine ? 'flex-row-reverse' : 'flex-row' }} items-end gap-2 max-w-[85%] sm:max-w-[80%]">
 
                     {{-- Sender avatar --}}
                     @if(! $isMine)
@@ -372,7 +377,7 @@
                 default => 'Несколько человек печатают…',
             };
         @endphp
-        <div class="flex items-center gap-2 px-4 py-1.5">
+        <div class="flex items-center gap-2 px-3 sm:px-4 py-1.5">
             <div class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 rounded-2xl rounded-bl-sm px-3 py-2">
                 <span class="flex gap-0.5 items-center h-3">
                     <span class="w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce" style="animation-delay:0ms"></span>
@@ -388,7 +393,7 @@
          REPLY PREVIEW BAR
     ════════════════════════════════════════════════ --}}
     @if($replyMessage)
-        <div class="flex items-center gap-3 px-4 py-2 bg-[#ff0080]/10 dark:bg-[#ff0080]/20 border-t border-[#ff0080]/30 dark:border-[#ff0080]/40 flex-shrink-0">
+        <div class="flex items-center gap-3 px-3 sm:px-4 py-2 bg-[#ff0080]/10 dark:bg-[#ff0080]/20 border-t border-[#ff0080]/30 dark:border-[#ff0080]/40 flex-shrink-0">
             <div class="w-0.5 h-8 bg-[#ff0080] rounded-full flex-shrink-0"></div>
             <div class="flex-1 min-w-0">
                 <p class="text-xs font-semibold text-[#ff0080] dark:text-pink-300">
@@ -413,7 +418,7 @@
          FILE UPLOAD PREVIEWS
     ════════════════════════════════════════════════ --}}
     @if($features['attachments'] && count($tempFiles) > 0)
-        <div class="flex flex-wrap gap-2 px-4 pt-2 pb-1 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
+        <div class="flex flex-wrap gap-2 px-3 sm:px-4 pt-2 pb-1 border-t border-gray-100 dark:border-gray-800 flex-shrink-0">
             @foreach($tempFiles as $i => $file)
                 <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg px-2.5 py-1.5 text-xs text-gray-700 dark:text-gray-300">
                     <svg class="w-3.5 h-3.5 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -433,8 +438,8 @@
     {{-- ═══════════════════════════════════════════════
          INPUT AREA
     ════════════════════════════════════════════════ --}}
-    <div class="flex-shrink-0 px-4 py-3 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900">
-        <div class="flex items-end gap-2">
+    <div class="flex-shrink-0 px-2.5 sm:px-4 py-2 sm:py-3 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900">
+        <div class="flex items-end gap-1.5 sm:gap-2">
 
             {{-- Emoji picker --}}
             <div class="relative flex-shrink-0 self-end" @click.outside="showEmoji = false">
@@ -442,7 +447,7 @@
                     type="button"
                     @click="showEmoji = !showEmoji"
                     title="Смайлы"
-                    class="p-2 rounded-xl transition-colors"
+                    class="p-1.5 sm:p-2 rounded-xl transition-colors"
                     :class="showEmoji ? 'text-[#ff0080] bg-[#ff0080]/10' : 'text-gray-400 hover:text-[#ff0080] hover:bg-[#ff0080]/10'"
                 >
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -453,7 +458,7 @@
                     x-show="showEmoji"
                     x-cloak
                     x-transition
-                    class="absolute bottom-full left-0 mb-2 bg-white border border-gray-200 rounded-2xl shadow-xl p-2 flex flex-wrap gap-0.5 w-56 z-30"
+                    class="absolute bottom-full left-0 mb-2 bg-white border border-gray-200 rounded-2xl shadow-xl p-2 flex flex-wrap gap-0.5 w-48 sm:w-56 z-30"
                 >
                     @foreach(['😀','😂','😍','🥰','😎','🤔','😢','😡','👍','👎','👏','🙏','❤️','🔥','🎉','✨','💯','🤝'] as $emoji)
                         <button
@@ -468,7 +473,7 @@
             {{-- Attach file --}}
             @if($features['attachments'])
                 <label
-                    class="flex-shrink-0 cursor-pointer p-2 rounded-xl text-gray-400 hover:text-[#ff0080] hover:bg-[#ff0080]/10 dark:hover:bg-[#ff0080]/20 transition-colors"
+                    class="flex-shrink-0 cursor-pointer p-1.5 sm:p-2 rounded-xl text-gray-400 hover:text-[#ff0080] hover:bg-[#ff0080]/10 dark:hover:bg-[#ff0080]/20 transition-colors"
                     title="Прикрепить файл"
                 >
                     <input
@@ -488,20 +493,21 @@
             <textarea
                 wire:model.live.debounce.400ms="body"
                 x-ref="msgInput"
-                placeholder="Напишите сообщение… (Enter — отправить)"
+                :placeholder="isNarrow ? 'Ваше сообщение' : 'Напишите сообщение… (Enter — отправить)'"
                 rows="1"
-                class="flex-1 resize-none rounded-2xl border border-gray-200 dark:border-gray-700
+                class="flex-1 min-w-0 resize-none rounded-2xl border border-gray-200 dark:border-gray-700
                        bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white
-                       placeholder-gray-400 px-4 py-2.5 text-sm
+                       placeholder-gray-400 placeholder:text-xs sm:placeholder:text-sm px-3 sm:px-4 py-2 text-sm
+                       [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
                        focus:outline-none focus:ring-2 focus:ring-[#ff0080] focus:border-transparent
                        transition-all"
-                style="min-height:40px; max-height:140px;"
+                style="min-height:38px; max-height:120px;"
                 x-on:keydown.enter.prevent="
                     if (!$event.shiftKey) { $wire.sendMessage(); }
                 "
                 x-on:input="
                     $el.style.height = 'auto';
-                    $el.style.height = Math.min($el.scrollHeight, 140) + 'px';
+                    $el.style.height = Math.min($el.scrollHeight, 120) + 'px';
                 "
             ></textarea>
 
@@ -510,7 +516,7 @@
                 wire:click="sendMessage"
                 wire:loading.attr="disabled"
                 wire:loading.class="opacity-60 cursor-not-allowed scale-95"
-                class="flex-shrink-0 w-10 h-10 flex items-center justify-center
+                class="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center
                        bg-[#ff0080] hover:bg-[#e0006f] active:scale-95
                        text-white rounded-2xl transition-all"
                 title="Отправить (Enter)"
@@ -526,7 +532,7 @@
         </div>
 
         {{-- Hint --}}
-        <p class="text-[10px] text-gray-300 dark:text-gray-600 mt-1.5 ml-1">
+        <p class="hidden sm:block text-[10px] text-gray-300 dark:text-gray-600 mt-1.5 ml-1">
             Enter — отправить · Shift+Enter — новая строка
         </p>
     </div>

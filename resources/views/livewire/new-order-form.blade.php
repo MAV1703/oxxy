@@ -1,5 +1,5 @@
-<div class="order-form-col p-4 md:p-8 bg-white/60 backdrop-blur-md rounded-2xl shadow-sm border border-white/50">
-	<form wire:submit="saveOrder" class="flex flex-col gap-5">
+<div class="p-4 sm:p-6 lg:p-8 bg-white/60 backdrop-blur-md rounded-2xl shadow-sm border border-white/50">
+	<form wire:submit="saveOrder" class="flex flex-col gap-5" x-data="{ agreePrivacy: $wire.entangle('agreePrivacy'), agreeOffer: $wire.entangle('agreeOffer') }">
 		<!-- 1 РЯД: Имя и Телефон -->
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 			<div>
@@ -79,7 +79,7 @@
 			</div>
 
 			<label class="flex items-center gap-3 cursor-pointer mt-2 ml-2 group">
-				<div class="relative flex items-center justify-center w-6 h-6 rounded-md border-2 border-[#ff0080] group-hover:bg-pink-100 transition-colors bg-white/80">
+				<div class="relative flex items-center justify-center w-6 h-6 shrink-0 rounded-md border-2 border-[#ff0080] group-hover:bg-pink-100 transition-colors bg-white/80">
 					<!-- Скрытый инпут (peer) -->
 					<input wire:model="isUrgently" type="checkbox" class="peer sr-only">
         
@@ -116,10 +116,97 @@
 			@enderror
 		</div>
 
-		<!-- 6 РЯД: Кнопка отправки (ВОЗВРАЩЕНА НА МЕСТО) -->
-		<button type="submit" class="w-full mt-4 bg-[#ff0080] hover:bg-[#e60073] text-white font-medium text-base py-3.5 rounded-full flex items-center justify-center gap-2 transition-colors duration-300 shadow-md shadow-[#ff0080]/20">
+		<!-- 6 РЯД: Согласия с документами -->
+		<div class="flex flex-col gap-4 mt-2">
+			<label class="flex items-center gap-3 cursor-pointer group">
+				<div class="relative flex items-center justify-center w-6 h-6 shrink-0 rounded-md border-2 border-[#ff0080] group-hover:bg-pink-100 transition-colors bg-white/80">
+					<input x-model="agreePrivacy" id="agree-privacy" type="checkbox" class="peer sr-only">
+					<svg class="w-4 h-4 text-[#ff0080] opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+					</svg>
+				</div>
+				<span class="text-sm font-medium text-gray-700">Принимаю <a href="{{ route('privacyPolicy') }}" class="text-[#ff0080] underline hover:text-[#e60073] transition-colors">политику конфиденциальности</a></span>
+			</label>
+			<label class="flex items-center gap-3 cursor-pointer group">
+				<div class="relative flex items-center justify-center w-6 h-6 shrink-0 rounded-md border-2 border-[#ff0080] group-hover:bg-pink-100 transition-colors bg-white/80">
+					<input x-model="agreeOffer" id="agree-offer" type="checkbox" class="peer sr-only">
+					<svg class="w-4 h-4 text-[#ff0080] opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+					</svg>
+				</div>
+				<span class="text-sm font-medium text-gray-700">Принимаю <a href="{{ route('publicOffer') }}" class="text-[#ff0080] underline hover:text-[#e60073] transition-colors">публичную оферту</a></span>
+			</label>
+		</div>
+
+		<!-- 7 РЯД: Кнопка отправки -->
+		<button type="submit" :disabled="!(agreePrivacy && agreeOffer)" class="w-full mt-4 font-medium text-base py-3.5 rounded-full flex items-center justify-center gap-2 transition-colors duration-300"
+			:class="agreePrivacy && agreeOffer ? 'bg-[#ff0080] hover:bg-[#e60073] text-white shadow-md shadow-[#ff0080]/20 cursor-pointer' : 'bg-gray-300 text-gray-400 cursor-not-allowed'">
 			<svg class="w-5 h-5 transform -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
 			Отправить
 		</button>
 	</form>
 </div>
+
+@script
+<script>
+	const DRAFT_KEY = 'newOrderFormDraft';
+	const TEXT_FIELDS = ['userName', 'phone', 'size', 'date', 'description'];
+	const CHECK_FIELDS = ['isUrgently', 'agreePrivacy', 'agreeOffer'];
+
+	const fieldEl = (key) => {
+		if (key === 'agreePrivacy') return document.getElementById('agree-privacy');
+		if (key === 'agreeOffer') return document.getElementById('agree-offer');
+
+		return document.querySelector(`[wire\\:model="${key}"]`);
+	};
+
+	const saveDraft = () => {
+		const data = {};
+
+		TEXT_FIELDS.forEach((key) => {
+			const el = fieldEl(key);
+			if (el) data[key] = el.value;
+		});
+
+		CHECK_FIELDS.forEach((key) => {
+			const el = fieldEl(key);
+			if (el) data[key] = el.checked;
+		});
+
+		localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+	};
+
+	try {
+		const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+
+		TEXT_FIELDS.forEach((key) => {
+			const el = fieldEl(key);
+			if (el && draft[key] !== undefined && draft[key] !== null) {
+				el.value = draft[key];
+				el.dispatchEvent(new Event('input', { bubbles: true }));
+				$wire.set(key, draft[key]);
+			}
+		});
+
+		CHECK_FIELDS.forEach((key) => {
+			const el = fieldEl(key);
+			if (el && draft[key] !== undefined && draft[key] !== null) {
+				el.checked = Boolean(draft[key]);
+				el.dispatchEvent(new Event('change', { bubbles: true }));
+				$wire.set(key, Boolean(draft[key]));
+			}
+		});
+	} catch (error) {}
+
+	$wire.on('order-created', () => {
+		localStorage.removeItem(DRAFT_KEY);
+	});
+
+	const form = document.querySelector('form[wire\\:submit="saveOrder"]');
+
+	if (form) {
+		form.addEventListener('input', saveDraft);
+		form.addEventListener('change', saveDraft);
+	}
+</script>
+@endscript

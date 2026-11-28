@@ -13,7 +13,7 @@
     </div>
 
     <!-- Цикл по заказам -->
-    <div class="flex flex-col gap-2 mt-4 max-h-[70vh] overflow-y-auto pr-1">
+    <div class="flex flex-col gap-2 mt-4 md:max-h-[70vh] md:overflow-y-auto md:pr-1">
         @forelse($orders as $order)
             <livewire:order-in-list :order="$order" :key="$order->id" />
         @empty

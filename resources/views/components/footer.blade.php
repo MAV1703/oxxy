@@ -23,13 +23,13 @@
         <!-- Блок ссылок -->
         <div class="flex flex-col items-center gap-3 md:items-start">
             <span class="text-white/50 text-xs font-bold uppercase tracking-wider">Информация</span>
-            <div class="flex w-full max-w-md flex-wrap gap-x-4 gap-y-2 items-center justify-between md:max-w-none md:justify-start md:gap-x-3">
-                <a href="{{ route('publicOffer') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Публичная оферта</a>
-                <span class="text-white/40 hidden md:inline">&middot;</span>
-                <a href="{{ route('privacyPolicy') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Политика конфиденциальности</a>
-                <span class="text-white/40 hidden md:inline">&middot;</span>
-                <a href="{{ route('main') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Главная</a>
-            </div>
+            <ul class="mx-auto flex w-fit max-w-md list-none flex-col items-start gap-2 text-left md:mx-0 md:w-full md:max-w-none md:flex-row md:flex-wrap md:items-center md:justify-start md:gap-x-3 md:gap-y-2">
+                <li><a href="{{ route('publicOffer') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Публичная оферта</a></li>
+                <li class="hidden text-white/40 md:block" aria-hidden="true">&middot;</li>
+                <li><a href="{{ route('privacyPolicy') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Политика конфиденциальности</a></li>
+                <li class="hidden text-white/40 md:block" aria-hidden="true">&middot;</li>
+                <li><a href="{{ route('main') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Главная</a></li>
+            </ul>
         </div>
 
         <!-- Блок разработчика -->

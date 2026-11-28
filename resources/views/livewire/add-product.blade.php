@@ -1,8 +1,8 @@
-<div class="px-4 sm:px-6 lg:px-20">
-    <div class="flex flex-wrap gap-2">
-        <img src="{{ asset('images/sprayleft.png') }}" class="w-10 transform -rotate-3">
-        <h2 class="transform -rotate-3 text-white bg-[#ff0080]/50 py-2 px-4 text-3xl font-daysOne font-bold italic text-shadow-lg">Добавить новый макет</h2>
-        <img src="{{ asset('images/sprayright.png') }}" class="w-10 transform -rotate-3">
+<div class="px-0 sm:px-6 lg:px-20">
+    <div class="flex flex-wrap gap-2 items-center">
+        <img src="{{ asset('images/sprayleft.png') }}" class="w-6 sm:w-8 lg:w-10 transform -rotate-3">
+        <h2 class="transform -rotate-3 text-white bg-[#ff0080]/50 py-1.5 sm:py-2 px-3 sm:px-4 text-lg sm:text-2xl lg:text-3xl font-daysOne font-bold italic text-shadow-lg">Добавить новый макет</h2>
+        <img src="{{ asset('images/sprayright.png') }}" class="w-6 sm:w-8 lg:w-10 transform -rotate-3">
     </div>
     
     <form wire:submit="saveProduct" class="flex flex-col lg:flex-row gap-4">

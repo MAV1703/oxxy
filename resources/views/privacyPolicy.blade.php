@@ -1,12 +1,20 @@
 <x-app-layout>
 	<x-slot:title> {{ $title }} </x-slot>
-		<section class="w-full h-[60vh] bg-cover bg-center relative" style="background-image: url('{{ asset('images/privacy_hero.jpeg') }}')">			
+		<section class="w-full bg-[#fdeef1] bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/privacy_hero.jpeg') }}'); aspect-ratio: 1920 / 521;">
 		</section>
-		<p class="font-daysOne italic text-[#0f2a55] font-[900] text-lg my-10 mx-20">Редакция от 20.11.2026</p>
-		<p class="font-daysOne text-[#0f2a55] my-4 mx-20 text-sm text-justify">Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта <a href="{{ route('main') }}" class="underline">сочный-арбуз.рф</a> (далее — Сайт). Оператор — самозанятая Филиппова Оксана Валерьевна, ИНН 637590218816  (далее — Оператор).</p>
-		<div class="px-20 py-10 rounded-lg" style="background-image: url('{{ asset('images/form-bg.jpeg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;" class= "h-full bg-cover bg-center bg-no-repeat px-20 py-10 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-			<div class="flex justify-between px-10 bg-white rounded-lg">
-				<div class="p-4 w-1/2 m-4">
+		<div class="mx-4 sm:mx-6 lg:mx-20 mt-6">
+			<button type="button" onclick="window.history.length > 1 ? history.back() : (window.location.href = '{{ route('main') }}')" class="bg-[#ff0080] rounded-full py-1.5 sm:py-2 px-4 sm:px-5 text-sm sm:text-base text-white font-semibold inline-flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,0,128,0.3)] hover:text-[#FFF9C4] transition-shadow duration-200">
+				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+				</svg>
+				Назад
+			</button>
+		</div>
+		<p class="font-daysOne italic text-[#0f2a55] font-[900] text-lg sm:text-xl my-6 mx-4 sm:mx-6 lg:mx-20">Редакция от 20.11.2026</p>
+		<p class="font-daysOne text-[#0f2a55] my-4 mx-4 sm:mx-6 lg:mx-20 text-sm text-justify">Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта <a href="{{ route('main') }}" class="underline">сочный-арбуз.рф</a> (далее — Сайт). Оператор — самозанятая Филиппова Оксана Валерьевна, ИНН 637590218816  (далее — Оператор).</p>
+		<div class="mx-4 sm:mx-6 lg:mx-20 py-8 lg:py-10 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/form-bg.jpeg') }}');">
+			<div class="flex flex-col lg:flex-row gap-6 lg:gap-8 px-4 sm:px-6 py-6 bg-white rounded-lg">
+				<div class="w-full p-4 sm:p-6 lg:flex-1 lg:p-8">
 					<h3 class="m-4 font-daysOne text-[#ff0080]"><span class="inline-flex items-center justify-center w-8 h-8 bg-[#ff0080] rounded-full text-white font-semibold mr-2"> 1 </span>Какие данные собираются</h3>
 					<p class="font-daysOne text-[#0f2a55] my-2 text-sm text-justify">
 						1.1. При оформлении заказа: имя, телефон, описание заказа, загруженные файлы (если предусмотрено).
@@ -55,7 +63,7 @@
 						5.2. Технические логи — до 12 месяцев.
 					</p>
 				</div>
-				<div class="p-4 w-1/2 m-4">
+				<div class="w-full p-4 sm:p-6 lg:flex-1 lg:p-8">
 					<h3 class="m-4 font-daysOne text-[#ff0080]"><span class="inline-flex items-center justify-center w-8 h-8 bg-[#ff0080] rounded-full text-white font-semibold mr-2"> 6 </span>Права пользователя</h3>
 					<p class="font-daysOne text-[#0f2a55] my-2 text-sm text-justify">
 						6.1. Запросить доступ к своим данным, их исправление или удаление.

@@ -1,4 +1,4 @@
-<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8" 
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6 md:p-8" 
      x-data="{ showFullInfo: false }" 
      wire:poll.5s="loadOrder"> <!-- Автообновление каждые 5 сек -->
 
@@ -20,11 +20,11 @@
         </a>
     @endif
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
         
         <!-- ЛЕВАЯ ЧАСТЬ: Карусель картинок -->
         <div>
-            <h3 class="font-daysOne text-xl text-[#0f2a55] font-bold mb-4">Прикрепленные файлы</h3>
+            <h3 class="font-daysOne text-lg sm:text-xl text-[#0f2a55] font-bold mb-4">Прикрепленные файлы</h3>
             
             @php
                 $slides = [];
@@ -74,7 +74,7 @@
         <!-- ПРАВАЯ ЧАСТЬ: Информация о заказе -->
         <div class="flex flex-col gap-6">
             <div>
-                <h3 class="font-daysOne text-xl text-[#0f2a55] font-bold mb-4">Информация о заказе</h3>
+                <h3 class="font-daysOne text-lg sm:text-xl text-[#0f2a55] font-bold mb-4">Информация о заказе</h3>
                 
                 <div class="bg-gray-50 rounded-xl p-5 grid grid-cols-1 gap-3 text-sm">
                     <div class="flex justify-between border-b border-gray-200 pb-2">
@@ -119,14 +119,14 @@
             </div>
 
             <div>
-                <div class="flex justify-between items-end mb-2">
-                    <h4 class="font-daysOne text-[#0f2a55] font-bold">Описание / ТЗ:</h4>
+                <h4 class="font-daysOne text-[#0f2a55] font-bold mb-2">Описание / ТЗ:</h4>
+                <div class="bg-white border border-gray-200 rounded-xl p-4 text-gray-700 text-sm min-h-[120px] leading-relaxed">
+                    {!! nl2br(e(\Illuminate\Support\Str::limit($order->description, 150))) !!}
+                </div>
+                <div class="mt-2 flex justify-end">
                     <button @click="showFullInfo = true" class="text-[#ff0080] text-sm font-semibold hover:underline">
                         Подробная информация
                     </button>
-                </div>
-                <div class="bg-white border border-gray-200 rounded-xl p-4 text-gray-700 text-sm min-h-[120px] leading-relaxed">
-                    {!! nl2br(e(\Illuminate\Support\Str::limit($order->description, 150))) !!}
                 </div>
             </div>
             
@@ -137,11 +137,11 @@
 
                     <!-- Кнопки отмены / возврата (одинаково для админа и клиента) -->
                     @if($order->is_cancelled)
-                        <button wire:click="restoreOrder" class="bg-[#0f2a55] text-white font-bold px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(15,42,85,0.4)] transition-all">
+                        <button wire:click="restoreOrder" class="bg-[#0f2a55] text-white font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(15,42,85,0.4)] transition-all">
                             Вернуть в работу
                         </button>
                     @else
-                        <button wire:click="cancelOrder" class="bg-[#ff0080] text-white font-bold px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all">
+                        <button wire:click="cancelOrder" class="bg-[#ff0080] text-white font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all">
                             Отменить заказ
                         </button>
                     @endif
@@ -150,12 +150,12 @@
                         <!-- Кнопки цены и счета: только для заказов в статусе "Принят" (status_id = 1), скрываем если заказ отменен -->
                         @if(!$order->is_cancelled && $order->status_id == 1)
                             <!-- Установить цену: доступна всегда, даже если цена уже задана (на случай ошибки) -->
-                            <button wire:click="openPriceModal" class="bg-[#ff0080] text-white font-bold px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all">
+                            <button wire:click="openPriceModal" class="bg-[#ff0080] text-white font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all">
                                 Установить цену
                             </button>
 
                             <!-- Выставить счет: доступна только если цена есть -->
-                            <button class="border-2 border-[#ff0080] text-[#ff0080] font-bold px-6 py-2.5 rounded-full transition-all
+                            <button class="border-2 border-[#ff0080] text-[#ff0080] font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full transition-all
                                 {{ $order->price ? 'hover:bg-pink-50 cursor-pointer' : 'opacity-50 cursor-not-allowed' }}"
                                 {{ !$order->price ? 'disabled' : '' }}>
                                 Выставить счет
@@ -164,7 +164,7 @@
                     @else
                         <!-- Кнопки клиента: оплата (status_id = 2) -->
                         @if(!$order->is_cancelled && $order->status_id == 2)
-                            <button disabled class="bg-gray-300 text-gray-500 font-bold px-6 py-2.5 rounded-full cursor-not-allowed">
+                            <button disabled class="bg-gray-300 text-gray-500 font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full cursor-not-allowed">
                                 Оплатить
                             </button>
                             <span class="text-sm text-gray-400">не получается оплатить?</span>
@@ -173,7 +173,7 @@
                         <!-- Кнопки клиента: результат (status_id = 4) -->
                         @if(!$order->is_cancelled && $order->status_id == 4 && $order->result_file)
                             <a href="{{ Storage::disk('public')->url($order->result_file) }}" download
-                               class="bg-[#0f2a55] text-white font-bold px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(15,42,85,0.4)] transition-all inline-flex items-center">
+                               class="bg-[#0f2a55] text-white font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(15,42,85,0.4)] transition-all inline-flex items-center">
                                 Скачать макет
                             </a>
                         @endif
@@ -224,7 +224,7 @@
                         @enderror
 
                         <button type="submit"
-                            class="mt-4 bg-[#ff0080] text-white font-bold px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all">
+                            class="mt-4 bg-[#ff0080] text-white font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all">
                             Отправить на согласование
                         </button>
                     </form>
@@ -235,9 +235,9 @@
 
     <!-- Чат по заказу (только для участников беседы) -->
     @if($chatConversation)
-        <div class="mt-8 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 class="font-daysOne text-xl text-[#0f2a55] font-bold mb-4">Переписка по заказу</h3>
-            <div class="h-[500px]">
+        <div class="mt-6 sm:mt-8 bg-white rounded-xl shadow-sm border border-gray-100 p-3 sm:p-5">
+            <h3 class="font-daysOne text-lg sm:text-xl text-[#0f2a55] font-bold mb-3 sm:mb-4 px-1 sm:px-2">Переписка по заказу</h3>
+            <div class="h-[60vh] min-h-[400px] sm:h-[500px] lg:h-[600px]">
                 <livewire:chat-box :conversation="$chatConversation" :key="'chat-' . $chatConversation->id" />
             </div>
         </div>
