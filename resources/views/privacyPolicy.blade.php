@@ -1,6 +1,6 @@
 <x-app-layout>
 	<x-slot:title> {{ $title }} </x-slot>
-		<section class="w-full bg-[#fdeef1] bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/privacy_hero.jpeg') }}'); aspect-ratio: 1920 / 521;">
+		<section class="w-full h-[30vh] sm:h-[50vh] lg:h-[60vh] bg-[#fdeef1] bg-contain bg-center bg-no-repeat" style="background-image: url('{{ asset('images/privacy_hero.jpeg') }}')">
 		</section>
 		<div class="mx-4 sm:mx-6 lg:mx-20 mt-6">
 			<button type="button" onclick="window.history.length > 1 ? history.back() : (window.location.href = '{{ route('main') }}')" class="bg-[#ff0080] rounded-full py-1.5 sm:py-2 px-4 sm:px-5 text-sm sm:text-base text-white font-semibold inline-flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,0,128,0.3)] hover:text-[#FFF9C4] transition-shadow duration-200">
@@ -13,8 +13,8 @@
 		<p class="font-daysOne italic text-[#0f2a55] font-[900] text-lg sm:text-xl my-6 mx-4 sm:mx-6 lg:mx-20">Редакция от 20.11.2026</p>
 		<p class="font-daysOne text-[#0f2a55] my-4 mx-4 sm:mx-6 lg:mx-20 text-sm text-justify">Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта <a href="{{ route('main') }}" class="underline">сочный-арбуз.рф</a> (далее — Сайт). Оператор — самозанятая Филиппова Оксана Валерьевна, ИНН 637590218816  (далее — Оператор).</p>
 		<div class="mx-4 sm:mx-6 lg:mx-20 py-8 lg:py-10 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/form-bg.jpeg') }}');">
-			<div class="flex flex-col lg:flex-row gap-6 lg:gap-8 px-4 sm:px-6 py-6 bg-white rounded-lg">
-				<div class="w-full p-4 sm:p-6 lg:flex-1 lg:p-8">
+			<div class="flex flex-col xl:flex-row gap-6 xl:gap-8 px-4 sm:px-6 py-6 bg-white rounded-lg">
+				<div class="w-full p-4 sm:p-6 xl:flex-1 xl:p-8">
 					<h3 class="m-4 font-daysOne text-[#ff0080]"><span class="inline-flex items-center justify-center w-8 h-8 bg-[#ff0080] rounded-full text-white font-semibold mr-2"> 1 </span>Какие данные собираются</h3>
 					<p class="font-daysOne text-[#0f2a55] my-2 text-sm text-justify">
 						1.1. При оформлении заказа: имя, телефон, описание заказа, загруженные файлы (если предусмотрено).
@@ -63,7 +63,7 @@
 						5.2. Технические логи — до 12 месяцев.
 					</p>
 				</div>
-				<div class="w-full p-4 sm:p-6 lg:flex-1 lg:p-8">
+				<div class="w-full p-4 sm:p-6 xl:flex-1 xl:p-8">
 					<h3 class="m-4 font-daysOne text-[#ff0080]"><span class="inline-flex items-center justify-center w-8 h-8 bg-[#ff0080] rounded-full text-white font-semibold mr-2"> 6 </span>Права пользователя</h3>
 					<p class="font-daysOne text-[#0f2a55] my-2 text-sm text-justify">
 						6.1. Запросить доступ к своим данным, их исправление или удаление.

@@ -125,7 +125,7 @@
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
 					</svg>
 				</div>
-				<span class="text-sm font-medium text-gray-700">Принимаю <a href="{{ route('privacyPolicy') }}" class="text-[#ff0080] underline hover:text-[#e60073] transition-colors">политику конфиденциальности</a></span>
+				<span class="text-sm font-medium text-gray-700">Соглашаюсь с <a href="{{ route('privacyPolicy') }}" class="text-[#ff0080] underline hover:text-[#e60073] transition-colors">политикой конфиденциальности</a></span>
 			</label>
 			<label class="flex items-center gap-3 cursor-pointer group">
 				<div class="relative flex items-center justify-center w-6 h-6 shrink-0 rounded-md border-2 border-[#ff0080] group-hover:bg-pink-100 transition-colors bg-white/80">
@@ -134,7 +134,7 @@
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
 					</svg>
 				</div>
-				<span class="text-sm font-medium text-gray-700">Принимаю <a href="{{ route('publicOffer') }}" class="text-[#ff0080] underline hover:text-[#e60073] transition-colors">публичную оферту</a></span>
+				<span class="text-sm font-medium text-gray-700">Соглашаюсь с <a href="{{ route('publicOffer') }}" class="text-[#ff0080] underline hover:text-[#e60073] transition-colors">публичной офертой</a></span>
 			</label>
 		</div>
 
