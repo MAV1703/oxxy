@@ -1,12 +1,14 @@
 <div>
     @if($latestProducts)
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 px-4 sm:px-6 lg:px-20 py-5">
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 px-4 sm:px-6 lg:px-20 py-5">
 			@foreach ($latestProducts as $product)
 				<div wire:key="product-{{ $product->id }}" class="rounded-lg border border-[gray]/20 mt-10">
 					<div 
 						x-data="{ 
 							activeSlide: 0, 
-							slides: {{ json_encode($product->preview_path ?? []) }} 
+							slides: {{ json_encode($product->preview_path ?? []) }},
+							zoomOpen: false,
+							zoomSrc: ''
 						}" 
 						class="relative w-full overflow-hidden rounded-t-lg bg-gray-100"
 					>
@@ -16,7 +18,8 @@
 								x-show="activeSlide === index" 
 								:src="'/storage/' + slide" 
 								alt="{{ $product->name }}" 
-								class="w-full h-64 object-contain transition-opacity duration-300"
+								@click="zoomOpen = true; zoomSrc = '/storage/' + slide"
+								class="w-full h-32 object-contain cursor-zoom-in transition-opacity duration-300"
 							>
 						</template>
 
@@ -53,6 +56,21 @@
 								</div>
 							</div>
 						</template>
+
+						<!-- Модалка просмотра изображения -->
+						<div 
+							x-show="zoomOpen" 
+							x-cloak
+							@click="zoomOpen = false"
+							class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+						>
+							<img 
+								:src="zoomSrc" 
+								alt="{{ $product->name }}"
+								@click.stop
+								class="max-w-full max-h-full object-contain rounded-lg"
+							>
+						</div>
 					</div>
 					<div class="flex flex-wrap gap-2 px-4 sm:px-12 py-4 justify-between">
 						<div>
