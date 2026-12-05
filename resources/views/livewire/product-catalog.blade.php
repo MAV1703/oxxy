@@ -1,6 +1,6 @@
 <div>
     @if($latestProducts)
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-10 px-4 sm:px-6 lg:px-20 py-5 max-w-6xl mx-auto w-full">
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 px-4 sm:px-6 lg:px-10 py-5">
 			@foreach ($latestProducts as $product)
 				<div wire:key="product-{{ $product->id }}" class="rounded-lg border border-[gray]/20 mt-10">
 					<div 
@@ -16,7 +16,7 @@
 								x-show="activeSlide === index" 
 								:src="'/storage/' + slide" 
 								alt="{{ $product->name }}" 
-								class="w-full h-32 object-contain transition-opacity duration-300"
+								class="w-full aspect-square object-contain transition-opacity duration-300"
 							>
 						</template>
 
