@@ -16,12 +16,7 @@
 <div
     class="chat-box flex flex-col h-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden"
     x-data="{
-        isNarrow: false,
         init() {
-            this.isNarrow = window.innerWidth < 640;
-            window.addEventListener('resize', () => {
-                this.isNarrow = window.innerWidth < 640;
-            });
             this.$nextTick(() => this.scrollToBottom());
         },
         scrollToBottom() {
@@ -439,7 +434,7 @@
          INPUT AREA
     ════════════════════════════════════════════════ --}}
     <div class="flex-shrink-0 px-2.5 sm:px-4 py-2 sm:py-3 border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900">
-        <div class="flex items-end gap-1.5 sm:gap-2">
+        <div class="flex items-end gap-1 sm:gap-2">
 
             {{-- Emoji picker --}}
             <div class="relative flex-shrink-0 self-end" @click.outside="showEmoji = false">
@@ -447,10 +442,10 @@
                     type="button"
                     @click="showEmoji = !showEmoji"
                     title="Смайлы"
-                    class="p-1.5 sm:p-2 rounded-xl transition-colors"
+                    class="p-1 sm:p-2 rounded-xl transition-colors"
                     :class="showEmoji ? 'text-[#ff0080] bg-[#ff0080]/10' : 'text-gray-400 hover:text-[#ff0080] hover:bg-[#ff0080]/10'"
                 >
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75z"/>
                     </svg>
                 </button>
@@ -473,7 +468,7 @@
             {{-- Attach file --}}
             @if($features['attachments'])
                 <label
-                    class="flex-shrink-0 cursor-pointer p-1.5 sm:p-2 rounded-xl text-gray-400 hover:text-[#ff0080] hover:bg-[#ff0080]/10 dark:hover:bg-[#ff0080]/20 transition-colors"
+                    class="flex-shrink-0 cursor-pointer p-1 sm:p-2 rounded-xl text-gray-400 hover:text-[#ff0080] hover:bg-[#ff0080]/10 dark:hover:bg-[#ff0080]/20 transition-colors"
                     title="Прикрепить файл"
                 >
                     <input
@@ -483,7 +478,7 @@
                         multiple
                         accept="{{ implode(',', config('chat.attachments.allowed_types', ['image/*'])) }}"
                     >
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
                     </svg>
                 </label>
@@ -493,11 +488,11 @@
             <textarea
                 wire:model.live.debounce.400ms="body"
                 x-ref="msgInput"
-                :placeholder="isNarrow ? 'Ваше сообщение' : 'Напишите сообщение… (Enter — отправить)'"
+                placeholder="ваше сообщение"
                 rows="1"
                 class="flex-1 min-w-0 resize-none rounded-2xl border border-gray-200 dark:border-gray-700
                        bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white
-                       placeholder-gray-400 placeholder:text-xs sm:placeholder:text-sm px-3 sm:px-4 py-2 text-sm
+                       placeholder-gray-400 placeholder:text-[11px] sm:placeholder:text-sm px-2 sm:px-4 py-2 text-sm
                        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
                        focus:outline-none focus:ring-2 focus:ring-[#ff0080] focus:border-transparent
                        transition-all"
@@ -516,12 +511,12 @@
                 wire:click="sendMessage"
                 wire:loading.attr="disabled"
                 wire:loading.class="opacity-60 cursor-not-allowed scale-95"
-                class="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center
+                class="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center
                        bg-[#ff0080] hover:bg-[#e0006f] active:scale-95
                        text-white rounded-2xl transition-all"
                 title="Отправить (Enter)"
             >
-                <svg wire:loading.remove class="w-4 h-4 translate-x-px" fill="currentColor" viewBox="0 0 20 20">
+                <svg wire:loading.remove class="w-3.5 h-3.5 sm:w-4 sm:h-4 translate-x-px" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
                 </svg>
                 <svg wire:loading class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">

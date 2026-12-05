@@ -21,13 +21,11 @@
         </div>
 
         <!-- Блок ссылок -->
-        <div class="flex flex-col items-center gap-3 md:items-start">
+        <div class="flex flex-col items-center gap-3">
             <span class="text-white/50 text-xs font-bold uppercase tracking-wider">Информация</span>
-            <ul class="mx-auto flex w-fit max-w-md list-none flex-col items-start gap-2 text-left md:mx-0 md:w-full md:max-w-none md:flex-row md:flex-wrap md:items-center md:justify-start md:gap-x-3 md:gap-y-2">
+            <ul class="mx-auto flex w-fit max-w-md list-none flex-col items-start gap-2 text-left">
                 <li><a href="{{ route('publicOffer') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Публичная оферта</a></li>
-                <li class="hidden text-white/40 md:block" aria-hidden="true">&middot;</li>
                 <li><a href="{{ route('privacyPolicy') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Политика конфиденциальности</a></li>
-                <li class="hidden text-white/40 md:block" aria-hidden="true">&middot;</li>
                 <li><a href="{{ route('main') }}" class="text-white text-sm hover:text-[#FFF9C4] transition-transform duration-200 font-semibold">Главная</a></li>
             </ul>
         </div>

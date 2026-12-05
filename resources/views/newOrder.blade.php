@@ -77,13 +77,13 @@
 							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
 							<span class="shrink-0 text-[#0f2a55]">Простые</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-2px]"></span>
-							<span class="shrink-0 text-[#e64286] font-bold">100 р.</span>
+							<span class="shrink-0 text-[#e64286] font-bold">от 100 р.</span>
 						</li>
 						<li class="flex items-baseline w-full">
 							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
 							<span class="shrink-0 text-[#0f2a55]">Сложные</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-2px]"></span>
-							<span class="shrink-0 text-[#e64286] font-bold">150 р.</span>
+							<span class="shrink-0 text-[#e64286] font-bold">от 200 р.</span>
 						</li>
 						<li class="flex items-baseline w-full">
 							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
