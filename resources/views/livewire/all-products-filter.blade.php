@@ -19,7 +19,7 @@
 							? ($product->preview_path[0] ?? null)
 							: $product->preview_path;
 					@endphp
-					<img src="{{ $previewPath ? Storage::disk('public')->url($previewPath) : '' }}" alt="{{ $product->name }}" class="rounded-lg w-full aspect-square object-contain bg-gray-100">
+					<img src="{{ $previewPath ? Storage::disk('public')->url($previewPath) : '' }}" alt="{{ $product->name }}" class="rounded-lg w-full aspect-square object-contain bg-gray-100" loading="lazy">
 					<div class="flex flex-wrap gap-2 px-4 sm:px-8 py-4 justify-between">
 						<div>
 							<p class="font-daysOne text-[#0f2a55]">{{ $product->name }}</p>
@@ -195,17 +195,17 @@
 	</div>
 	<!--блок оформления заказа--!>
 			<div class="flex flex-col md:flex-row items-stretch px-4 sm:px-6 lg:px-10 py-5 gap-4 md:gap-0">
-				<img src="{{ asset('images/oxxy.jpeg') }}" class="w-full md:w-1/2 rounded-lg object-cover">
+				<img src="{{ asset('images/oxxy.jpeg') }}" class="w-full md:w-1/2 rounded-lg object-cover" loading="lazy">
 				<div class="bg-[#fdedf0] w-full md:w-1/2 rounded-lg px-6 py-10 md:px-10 md:py-20 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
 						<h3 class="font-daysOne font-bold italic text-[#0f2a55] text-2xl sm:text-3xl md:text-4xl transform -rotate-3">Не нашли подходящий </h3> 
 						<div class="flex mt-6 sm:mt-8 gap-2 items-end flex-wrap">
-							<img src="{{ asset('images/sprayleft.png') }}" class="w-7 sm:w-10 transform -rotate-3">
+							<img src="{{ asset('images/sprayleft.png') }}" class="w-7 sm:w-10 transform -rotate-3" loading="lazy">
 							<h3 class="font-daysOne font-bold italic text-[#0f2a55] text-2xl sm:text-3xl md:text-4xl transform -rotate-3">макет?</h3>
-							<img src="{{ asset('images/sprayright.png') }}" class="w-7 sm:w-10 transform -rotate-3">
+							<img src="{{ asset('images/sprayright.png') }}" class="w-7 sm:w-10 transform -rotate-3" loading="lazy">
 						</div>	
 					<div class="flex flex-wrap gap-4 sm:gap-6 items-end">
 						<p class="font-daysOne bold italic text-[#0f2a55] text-base sm:text-lg">Закажите индивидуальный дизайн под ваш торт!</p>
-						<img src="{{ asset('images/heart.png') }}" class="w-28 sm:w-40 transform -rotate-3">
+						<img src="{{ asset('images/heart.png') }}" class="w-28 sm:w-40 transform -rotate-3" loading="lazy">
 					</div>
 					<a wire:navigate href="{{ route('newOrder') }}" class="bg-[#ff0080] rounded-full py-1.5 sm:py-2 px-4 sm:px-5 text-white font-semibold flex items-center gap-2 w-fit mt-6 sm:mt-8 hover:shadow-[0_0_20px_rgba(255,0,128,0.3)] hover:text-[#FFF9C4] transition-shadow duration-200 text-base sm:text-xl lg:text-2xl">
 						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24">

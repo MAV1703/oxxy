@@ -45,6 +45,7 @@
                             x-show="activeSlide === index" 
                             :src="'/storage/' + slide" 
                             alt="Файл заказа" 
+                            loading="lazy"
                             class="w-full h-full object-contain bg-gray-50 transition-opacity duration-300"
                         >
                     </template>

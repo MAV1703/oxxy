@@ -6,15 +6,15 @@
             <span class="text-white/50 text-xs font-bold uppercase tracking-wider">Контакты</span>
             <div class="flex flex-wrap gap-x-6 gap-y-3 items-center justify-center">
                 <a href="https://vk.ru/sochni_arbuz" class="flex gap-1.5 font-semibold items-center text-white">
-                    <img src="{{ asset('images/networks/vk.jpeg') }}" class="w-8 rounded-lg">
+                    <img src="{{ asset('images/networks/vk.jpeg') }}" class="w-8 rounded-lg" loading="lazy">
                     <span class="hover:scale-105 transition-transform duration-200">Вконтакте</span>
                 </a>
                 <a href="https://web.max.ru/111456000" class="flex gap-1.5 font-semibold items-center text-white">
-                    <img src="{{ asset('images/networks/max.png') }}" class="w-8 rounded-lg">
+                    <img src="{{ asset('images/networks/max.png') }}" class="w-8 rounded-lg" loading="lazy">
                     <span class="hover:scale-105 transition-transform duration-200">MAX</span>
                 </a>
                 <div class="flex gap-1.5 font-semibold items-center text-white">
-                    <img src="{{ asset('images/networks/mail.png') }}" class="w-8 rounded-lg">
+                    <img src="{{ asset('images/networks/mail.png') }}" class="w-8 rounded-lg" loading="lazy">
                     <span class="break-all">fov14092013@yandex.ru</span>
                 </div>
             </div>

@@ -16,6 +16,7 @@
 								x-show="activeSlide === index" 
 								:src="'/storage/' + slide" 
 								alt="{{ $product->name }}" 
+								loading="lazy"
 								class="w-full aspect-square object-contain transition-opacity duration-300"
 							>
 						</template>

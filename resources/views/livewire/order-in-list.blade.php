@@ -50,7 +50,7 @@
                 @endphp
 
                 @if($firstImage)
-                    <img src="{{ Storage::disk('public')->url($firstImage) }}" class="w-full h-full object-cover" alt="preview">
+                    <img src="{{ Storage::disk('public')->url($firstImage) }}" class="w-full h-full object-cover" alt="preview" loading="lazy">
                 @else
                     <div class="w-full h-full flex items-center justify-center text-gray-300">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">

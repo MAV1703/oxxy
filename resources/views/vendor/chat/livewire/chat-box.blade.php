@@ -151,7 +151,7 @@
                         @php $senderIsOksana = mb_stripos($message->sender->name ?? '', 'оксан') !== false; @endphp
                         <div class="w-7 h-7 rounded-full flex-shrink-0 overflow-hidden flex items-center justify-center text-white text-[11px] font-bold mb-0.5 bg-gradient-to-br from-green-400 to-green-800">
                             @if($senderIsOksana)
-                                <img src="{{ asset('images/oxxy.jpeg') }}" alt="{{ $message->sender->name }}" class="w-full h-full object-cover">
+                                <img src="{{ asset('images/oxxy.jpeg') }}" alt="{{ $message->sender->name }}" class="w-full h-full object-cover" loading="lazy">
                             @else
                                 {{ strtoupper(mb_substr($message->sender->name ?? '?', 0, 1)) }}
                             @endif

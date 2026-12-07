@@ -74,31 +74,31 @@
 
 					<ul class="flex flex-col gap-3 font-semibold text-sm lg:text-[15px]">
 						<li class="flex items-baseline w-full">
-							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
+							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5" loading="lazy">
 							<span class="shrink-0 text-[#0f2a55]">Простые</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-2px]"></span>
 							<span class="shrink-0 text-[#e64286] font-bold">от 100 р.</span>
 						</li>
 						<li class="flex items-baseline w-full">
-							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
+							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5" loading="lazy">
 							<span class="shrink-0 text-[#0f2a55]">Сложные</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-2px]"></span>
 							<span class="shrink-0 text-[#e64286] font-bold">от 200 р.</span>
 						</li>
 						<li class="flex items-baseline w-full">
-							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
+							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5" loading="lazy">
 							<span class="shrink-0 text-[#0f2a55]">По образцу</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-2px]"></span>
 							<span class="shrink-0 text-[#e64286] font-bold">от 200 р.</span>
 						</li>
 						<li class="flex items-baseline w-full">
-							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5">
+							<img src="{{ asset('images/piece.png') }}" alt="..." class="w-5 h-5 shrink-0 object-contain mr-2.5" loading="lazy">
 							<span class="shrink-0 text-[#0f2a55]">Срочно</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-2px]"></span>
 							<span class="shrink-0 text-[#e64286] font-bold">+100 р.</span>
 						</li>
 						<li class="flex items-center w-full">
-							<img src="{{ asset('images/piece.png') }}" alt="Арбуз" class="w-5 h-5 shrink-0 object-contain mr-2.5 mt-0.5">
+							<img src="{{ asset('images/piece.png') }}" alt="Арбуз" class="w-5 h-5 shrink-0 object-contain mr-2.5 mt-0.5" loading="lazy">
 							<span class="shrink-0 leading-tight max-w-[120px] text-[#0f2a55]">Оформление по мультфильмам/играм</span>
 							<span class="flex-grow border-b-2 border-dotted border-[#0f2a55]/30 mx-2 relative top-[-6px]"></span>
 							<span class="shrink-0 text-[#e64286] font-bold">от 200 р.</span>

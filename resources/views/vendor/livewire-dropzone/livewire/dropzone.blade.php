@@ -89,7 +89,7 @@
                     <div class="dz-flex dz-items-center dz-gap-3">
                         @if($this->isImageMime($file['extension']))
                             <div class="dz-flex-none dz-w-14 dz-h-14">
-                                <img src="{{ $file['temporaryUrl'] }}" class="dz-object-fill dz-w-full dz-h-full" alt="{{ $file['name'] }}">
+                                <img src="{{ $file['temporaryUrl'] }}" class="dz-object-fill dz-w-full dz-h-full" alt="{{ $file['name'] }}" loading="lazy">
                             </div>
                         @else
                             <div class="dz-flex dz-justify-center dz-items-center dz-w-14 dz-h-14 dz-bg-gray-100 dz-dark:bg-gray-700">
