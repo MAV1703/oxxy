@@ -19,7 +19,7 @@
 							? ($product->preview_path[0] ?? null)
 							: $product->preview_path;
 					@endphp
-					<img src="{{ $previewPath ? Storage::disk('public')->url($previewPath) : '' }}" alt="{{ $product->name }}" class="rounded-lg w-full aspect-square object-contain bg-gray-100" loading="lazy">
+					<img src="{{ $previewPath ? '/storage/'.$previewPath : '' }}" alt="{{ $product->name }}" class="rounded-lg w-full aspect-square object-contain bg-gray-100" loading="lazy">
 					<div class="flex flex-wrap gap-2 px-4 sm:px-8 py-4 justify-between">
 						<div>
 							<p class="font-daysOne text-[#0f2a55]">{{ $product->name }}</p>
