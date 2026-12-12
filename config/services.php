@@ -40,4 +40,9 @@ return [
         'cert_path' => base_path('certificate/russiantrustedca.pem'),
     ],
 
+    'yookassa' => [
+        'shop_id' => env('YOOKASSA_SHOP_ID'),
+        'secret_key' => env('YOOKASSA_SECRET_KEY'),
+    ],
+
 ];

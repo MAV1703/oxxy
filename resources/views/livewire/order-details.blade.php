@@ -10,6 +10,12 @@
         </div>
     @endif
 
+    @if(session('payment_error'))
+        <div class="mb-6 bg-red-50 border border-red-200 rounded-xl px-5 py-4">
+            <p class="font-daysOne text-sm text-red-600">{{ session('payment_error') }}</p>
+        </div>
+    @endif
+
     <!-- Кнопка Назад (только для Админа) -->
     @if(auth()->check() && auth()->user()->status === 'admin')
         <a href="{{ route('orders') }}" class="inline-flex items-center gap-2 text-[#0f2a55] hover:text-[#ff0080] font-daysOne font-bold mb-6 transition-colors">
@@ -156,7 +162,7 @@
                             </button>
 
                             <!-- Выставить счет: доступна только если цена есть -->
-                            <button class="border-2 border-[#ff0080] text-[#ff0080] font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full transition-all
+                            <button wire:click="issueInvoice" class="border-2 border-[#ff0080] text-[#ff0080] font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full transition-all
                                 {{ $order->price ? 'hover:bg-pink-50 cursor-pointer' : 'opacity-50 cursor-not-allowed' }}"
                                 {{ !$order->price ? 'disabled' : '' }}>
                                 Выставить счет
@@ -165,9 +171,16 @@
                     @else
                         <!-- Кнопки клиента: оплата (status_id = 2) -->
                         @if(!$order->is_cancelled && $order->status_id == 2)
-                            <button disabled class="bg-gray-300 text-gray-500 font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full cursor-not-allowed">
-                                Оплатить
-                            </button>
+                            @if($order->price)
+                                <a href="{{ route('payment.order.checkout', $order->token) }}"
+                                   class="bg-[#ff0080] text-white font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(255,0,128,0.4)] transition-all inline-flex items-center">
+                                    Оплатить
+                                </a>
+                            @else
+                                <button disabled class="bg-gray-300 text-gray-500 font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-full cursor-not-allowed">
+                                    Оплатить
+                                </button>
+                            @endif
                             <span class="text-sm text-gray-400">не получается оплатить?</span>
                         @endif
 
@@ -218,7 +231,7 @@
                         @endif
 
                         <livewire:dropzone wire:model="resultFile" wire:key="dropzone-result-{{ $order->id }}"
-                            :rules="['extensions:jpg,jpeg,png,zip,rar,7z', 'max:20480']" :multiple="false"/>
+                            :rules="['extensions:jpg,jpeg,png,zip,rar,7z', 'max:500000']" :multiple="false"/>
 
                         @error('resultFile')
                             <span class="text-red-500 text-xs block mt-2">{{ $message }}</span>

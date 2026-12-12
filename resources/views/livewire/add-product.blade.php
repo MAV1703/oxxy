@@ -14,7 +14,7 @@
             
             <label class="font-daysOne text-[#0f2a55] text-sm mt-6">Загрузите превью
                 <div class="mt-2">
-                    <livewire:dropzone wire:model="preview" wire:key="dropzone-preview" :rules="['image', 'mimes:png,jpeg', 'max:10420']" :multiple="true"/>	
+                    <livewire:dropzone wire:model="preview" wire:key="dropzone-preview" :rules="['image', 'mimes:png,jpeg', 'max:500000']" :multiple="true"/>	
                 </div>
             </label>
             @error('preview') 
@@ -23,7 +23,7 @@
 
             <label class="font-daysOne text-[#0f2a55] text-sm mt-8">Загрузите файл макета
                 <div class="mt-2">
-                    <livewire:dropzone wire:model="file" wire:key="dropzone-file" :rules="['image', 'mimes:png,jpeg', 'max:10420']" :multiple="false"/>	
+                    <livewire:dropzone wire:model="file" wire:key="dropzone-file" :rules="['image', 'mimes:png,jpeg', 'max:500000']" :multiple="false"/>	
                 </div>
             </label>
             @error('file') 

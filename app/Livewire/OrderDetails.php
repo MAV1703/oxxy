@@ -2,19 +2,23 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
 use App\Models\Order;
+use App\Services\YooKassaService;
+use Illuminate\Http\File;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\File;
+use Livewire\Component;
+use UnseenCodes\Chat\Contracts\ChatManagerContract;
 
 class OrderDetails extends Component
 {
     public $order;
+
     public $token;
-    
+
     // Свойства для модалки установки цены
     public $showPriceModal = false;
+
     public $priceInput = '';
 
     // Свойство для загрузки результата (дроп-зона)
@@ -22,23 +26,24 @@ class OrderDetails extends Component
 
     // Чат по заказу (null — чат не отображаем)
     public $chatConversation = null;
+
     public $isChatParticipant = false;
 
     public function mount($token = null)
     {
-        if (!$token) {
+        if (! $token) {
             abort(404);
         }
 
         $this->token = $token;
         $this->loadOrder();
 
-        if (!$this->order) {
+        if (! $this->order) {
             abort(404);
         }
 
         // Гостевая авторизация (если зашел клиент по ссылке)
-        if (!auth()->check() || (auth()->user()->status !== 'admin')) {
+        if (! auth()->check() || (auth()->user()->status !== 'admin')) {
             if ($this->order->user_id) {
                 Auth::loginUsingId($this->order->user_id);
             }
@@ -53,6 +58,51 @@ class OrderDetails extends Component
     {
         $this->order = Order::where('token', $this->token)->with('status')->first();
         $this->syncChat();
+        $this->confirmPendingPayment();
+    }
+
+    // Админ выставляет счёт: заказ переходит в статус "Ожидает оплаты" (status_id = 2)
+    public function issueInvoice()
+    {
+        abort_unless(auth()->check() && auth()->user()->status === 'admin', 403);
+        abort_unless($this->order->status_id == 1 && ! $this->order->is_cancelled && $this->order->price, 403);
+
+        $this->order->update(['status_id' => 2]);
+        $this->loadOrder();
+        $this->dispatch('order-updated');
+    }
+
+    // Проверяет статус платежа ЮKassa после возврата клиента со страницы оплаты
+    private function confirmPendingPayment(): void
+    {
+        $order = $this->order;
+
+        if (! $order || $order->status_id != 2 || ! $order->yookassa_payment_id) {
+            return;
+        }
+
+        if (session('yookassa_order_payment_id') !== $order->yookassa_payment_id) {
+            return;
+        }
+
+        if (session('yookassa_order_next_check', 0) > now()->timestamp) {
+            return;
+        }
+
+        session(['yookassa_order_next_check' => now()->addMinute()->timestamp]);
+
+        $payment = app(YooKassaService::class)->findPayment($order->yookassa_payment_id);
+
+        if (! $payment || ! isset($payment['status']) || $payment['status'] === 'pending') {
+            return;
+        }
+
+        session()->forget(['yookassa_order_payment_id', 'yookassa_order_next_check']);
+
+        if ($payment['status'] === 'succeeded') {
+            $order->update(['status_id' => 3]);
+            $this->order = $order->fresh();
+        }
     }
 
     // Определяем беседу заказа и проверяем, что текущий юзер — её участник
@@ -61,14 +111,14 @@ class OrderDetails extends Component
         $this->chatConversation = null;
         $this->isChatParticipant = false;
 
-        if (!$this->order) {
+        if (! $this->order) {
             return;
         }
 
         $conversation = $this->order->ensureChatConversation();
 
         if ($conversation && auth()->check()
-            && app(\UnseenCodes\Chat\Contracts\ChatManagerContract::class)
+            && app(ChatManagerContract::class)
                 ->isParticipant(auth()->user(), $conversation)) {
             $this->chatConversation = $conversation;
             $this->isChatParticipant = true;
@@ -98,12 +148,12 @@ class OrderDetails extends Component
     public function savePrice()
     {
         $this->validate([
-            'priceInput' => 'required|numeric|min:0'
+            'priceInput' => 'required|numeric|min:0',
         ]);
 
         // Сохраняем только цену, статус пока не меняем
         $this->order->update([
-            'price' => $this->priceInput
+            'price' => $this->priceInput,
         ]);
 
         $this->showPriceModal = false;
@@ -156,7 +206,7 @@ class OrderDetails extends Component
     public function render()
     {
         return view('livewire.order-details', [
-            'order' => $this->order
+            'order' => $this->order,
         ]);
     }
 }

@@ -29,9 +29,7 @@
     class="block p-4 rounded-xl border transition-all duration-200 cursor-pointer group
     {{ $isCompleted 
         ? 'opacity-60 grayscale-[50%] border-gray-200 hover:border-gray-300 hover:shadow-none bg-white' 
-        : ($isUrgentActive 
-            ? 'bg-[#ff0080]/5 border-[#ff0080] shadow-[0_0_15px_rgba(255,0,128,0.15)] hover:border-[#ff0080] hover:shadow-[0_4px_20px_rgba(255,0,128,0.25)]' 
-            : 'bg-white border-gray-100 hover:border-[#ff0080] hover:shadow-[0_4px_12px_rgba(255,0,128,0.1)]') 
+        : 'bg-white border-gray-100 hover:border-[#ff0080] hover:shadow-[0_4px_12px_rgba(255,0,128,0.1)]' 
     }}"
 >
     <div class="flex justify-between items-start gap-3">
@@ -110,7 +108,7 @@
             @endif
 
             <!-- Стрелочка -->
-            <svg class="w-4 h-4 transition-colors {{ $isCompleted ? 'text-gray-300' : ($isUrgentActive ? 'text-[#ff0080]' : 'text-gray-300 group-hover:text-[#ff0080]') }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 transition-colors {{ $isCompleted ? 'text-gray-300' : 'text-gray-300 group-hover:text-[#ff0080]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
             </svg>
         </div>
