@@ -43,6 +43,43 @@ Route::get('/order/{token}', function ($token) {
     ]);
 })->name('order.show');
 
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        route('main'),
+        route('allProducts'),
+        route('newOrder'),
+        route('publicOffer'),
+        route('privacyPolicy'),
+    ];
+
+    return response()
+        ->view('sitemap', ['urls' => $urls])
+        ->header('Content-Type', 'application/xml; charset=UTF-8');
+})->name('sitemap');
+
+Route::get('/robots.txt', function () {
+    $content = implode("\n", [
+        'User-agent: *',
+        'Disallow: /orders',
+        'Disallow: /order/',
+        'Disallow: /profile',
+        'Disallow: /payment/',
+        'Disallow: /products/',
+        'Disallow: /livewire/',
+        'Disallow: /login',
+        'Disallow: /register',
+        'Disallow: /forgot-password',
+        'Disallow: /reset-password/',
+        'Disallow: /verify-email',
+        'Disallow: /confirm-password',
+        '',
+        'Sitemap: '.route('sitemap'),
+        '',
+    ]);
+
+    return response($content)->header('Content-Type', 'text/plain; charset=UTF-8');
+})->name('robots');
+
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');

@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ $title }}</title>
+        <meta name="description" content="{{ $description ?? 'Большой выбор авторских макетов для кондитерской печати. Готовые дизайны и заказ по вашим картинкам' }}">
 
         <!-- Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com">
